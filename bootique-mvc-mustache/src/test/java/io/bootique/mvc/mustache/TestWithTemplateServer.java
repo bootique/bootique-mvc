@@ -40,7 +40,7 @@ public abstract class TestWithTemplateServer {
             .autoLoadModules()
             .module(b -> JettyModule.extend(b).addMappedServlet(MappedServlet.ofStatic("/io/bootique/mvc/mustache/view/*").name("templates").build()))
             .module(b -> BQCoreModule.extend(b)
-                    .setProperty("bq.jetty.staticResourceBase", "classpath:templates_docroot"))
+                    .setProperty("bq.jetty.baseResource", "classpath:templates_docroot"))
             .module(templateServerJetty.moduleReplacingConnectors())
             .createRuntime();
 }
